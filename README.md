@@ -1,101 +1,225 @@
-## Mini Layout Engine
+# Portfolio Template
 
-#### A C++ implementation of core layout algorithms demonstrating understanding understanding of browser rendering fundamentals. Built as preparation for the WebKit Layout and Rendering team internship
+A customizable personal portfolio website built with React, TypeScript, and Tailwind CSS. Features interactive elements, smooth animations, dark/light mode, and a clean design.
 
-## Project Overview
+## Getting Started
 
-#### This project implements a simplified layout engine in C++ that:
+### Prerequisites
 
-➢ Parses a simplified layout description format (CSS-like properties)
+- Node.js (v16 or higher)
+- npm or yarn
 
-➢ Construct a layout tree
+### Installation
 
-➢ Implements fundamental layout algorithms (Block layout + Flexbox basics)
+1. Clone the repository
+```bash
+git clone https://github.com/cupidbity/portfolio-template.git
+cd portfolio-template
+```
 
-➢ Performs text layout with line breaking and alignment
+2. Install dependencies
+```bash
+npm install
+```
 
-➢ Calculates positions and dimensions
+3. Set up environment variables
+```bash
+cp .env.example .env
+```
 
-➢ Includes comprehensive testing
+4. Start the development server
+```bash
+npm run dev
+```
 
-## Relavance to WebKit
+5. Build for production
+```bash
+npm run build
+```
 
-#### The WebKit Layout and Rendering team works on the core engine that determines how web content appears on billions of Apple devices.
+## Customization Guide
 
+### 1. Personal Information
 
-#### This project demonstrates:
+**Name & Title** — Update your name in these files:
 
-### 1. **Layout Tree Structure**
+| File | What to change |
+|------|---------------|
+| `index.html` | Page `<title>` |
+| `src/components/section/Navigation.tsx` | Nav bar name and aria-label |
+| `src/components/section/About.tsx` | Hero greeting text (`AsciiMorphText`) |
+| `src/components/Footer.tsx` | Copyright name |
 
-➢ Node hierarchy (Box model)
+**Roles** — Edit the typewriter carousel roles in `src/components/section/About.tsx`:
+```tsx
+const roles = [
+  'Software Engineer',
+  'Full-Stack Developer',
+  // Add your own roles
+];
+```
 
-➢ Property inheritance
+### 2. Profile Images
 
-➢ Tree traversal
+Add your profile images to `src/assets/`:
+- `profile1.jpg`
+- `profile2.jpg`
+- `profile3.jpg`
 
-### 2. **Block Layout ALgorithm**
+Then uncomment the imports in `src/assets/index.ts`:
+```ts
+import profile1 from './profile1.jpg';
+import profile2 from './profile2.jpg';
+import profile3 from './profile3.jpg';
+```
 
-➢ Normal flow layout
+Update the captions in `src/components/section/About.tsx`:
+```tsx
+const profileImages = [
+  { src: profile1, caption: "your caption" },
+  { src: profile2, caption: "your caption" },
+  { src: profile3, caption: "your caption" }
+];
+```
 
-➢ Box model calculations (margin, border, padding, content)
+### 3. Journal Image
 
-➢ Containing block logic
+Replace `src/assets/journal.PNG` with your own journal-style background image for the About section.
 
-### 3. **Flexbox Layout Algorithm (Simplified)**
+### 4. Resume
 
-➢ Main axis / cross axis
+Place your resume PDF at `public/resume.pdf` — the Resume button in the About section and Footer link to this path.
 
-➢ Flex item sizing
+### 5. Social Links & Environment Variables
 
-➢ Justification and alignment basics
+Edit your `.env` file with your actual URLs:
+```env
+VITE_GITHUB_URL=https://github.com/yourusername
+VITE_LINKEDIN_URL=https://linkedin.com/in/yourusername
+VITE_EMAIL=your.email@example.com
 
-### 4. **Text Layout Engine**
+VITE_GITHUB_PROJECT1_URL=https://github.com/yourusername/project-one
+VITE_GITHUB_PROJECT2_URL=https://github.com/yourusername/project-two
+VITE_GITHUB_PROJECT3_URL=https://github.com/yourusername/project-three
+VITE_GITHUB_PROJECT4_URL=https://github.com/yourusername/project-four
+```
 
-➢ Word wrapping and line breaking algorithm
+These are consumed in `src/config/socialLinks.ts` — add more repository entries there as needed.
 
-➢ Text alignment (left, center, right, justify)
+### 6. Projects
 
-➢ Simple font metrics (character width, line height, letter spacing)
+**Gallery cards** — Edit the projects array in `src/components/section/Projects.tsx`:
+```tsx
+{
+  title: "Your Project",
+  description: "A brief description of your project.",
+  technologies: ["React", "TypeScript", "Node.js"],
+  icon: YourProjectIcon,        // or use comingSoon as placeholder
+  detailsUrl: "/projects/your-project",
+  githubUrl: socialLinks.repositories.yourProject
+}
+```
 
-➢ Justified text with even word spacing distribution
+**Project icons** — Add icon images to `src/assets/project_icons/` and register them in `src/assets/project_icons/index.ts`:
+```ts
+import YourProjectIcon from './YourProjectIcon.webp';
+export { YourProjectIcon };
+```
 
-### 5. **Layout Engine**
+**Project detail pages** — Create a detail page for each project at `src/pages/projects/YourProject.tsx`. Use the available components:
+- `ProjectLayout` — Page wrapper with dark mode theming
+- `ProjectHeader` — Icon, title, subtitle, GitHub link, feature grid
+- `ImageCarousel` — Screenshot carousel with navigation
+- `ProjectOverview` — Multi-paragraph description
+- `TechStack` — Technology badges
+- `TechnicalHighlights` — Bulleted achievements list
 
-➢ Coordinates Layout passes
+**Project snapshots** — Add screenshot images to `src/assets/project_snapshots/your-project/` and import them in `src/assets/index.ts`.
 
-➢ Handles dependencies
+**Routing** — Register your project pages in `src/App.tsx`:
+```tsx
+const YourProject = lazy(() => import('./pages/projects/YourProject'))
+// ...
+<Route path="/projects/your-project" element={<YourProject />} />
+```
 
-➢ Computes final positions
+### 7. Experience
 
-### 6. **Testing Framework**
+Edit `src/components/section/Experience.tsx` with your work history:
+```tsx
+{
+  title: "Your Job Title",
+  company: "Company Name",
+  location: "City, State",
+  period: "Month Year - Month Year",
+  description: [
+    "Your accomplishment or responsibility",
+  ]
+}
+```
 
-➢ Unit tests for layout calculations
+### 8. Certifications
 
-➢ Regression test suite
+Edit `src/components/section/Certifications.tsx` with your credentials. The section supports two types:
+- **Badges** (e.g., AWS) — with image, title, subtitle, and Credly URL
+- **Credentials** (e.g., CITI) — with image, title, issuer, dates, and credential ID/URL
 
-➢ Performance benchmarks
+Replace badge images in `src/assets/badges/` with your own.
 
-## Project Scope 
+### 9. Skills
 
-#### Included Features: 
+Update your technical skills in `src/components/section/Skills.tsx`. Skill icons are in `src/assets/techstack/`.
 
-➢ **Box model:** margin, border, padding, content 
+## Project Structure
 
-➢ **Block layout:** Vertical stacking, width/height calculation
+```
+portfolio-template/
+├── src/
+│   ├── assets/
+│   │   ├── project_icons/       # Project icon images
+│   │   ├── project_snapshots/   # Project screenshot folders
+│   │   ├── badges/              # Certification badge images
+│   │   ├── stars/               # Decorative star images
+│   │   ├── stickers/            # Sticker images
+│   │   └── techstack/           # Skill/technology icons
+│   ├── components/
+│   │   ├── section/             # Main page sections
+│   │   ├── project/             # Project detail page components
+│   │   └── ui/                  # Reusable UI components
+│   ├── config/
+│   │   └── socialLinks.ts       # Social media & repo URLs
+│   ├── contexts/
+│   │   └── DarkModeContext.tsx   # Theme management
+│   ├── pages/
+│   │   ├── projects/            # Individual project detail pages
+│   │   └── Contact.tsx          # Contact page
+│   ├── styles/
+│   │   └── colors.ts            # Color palette
+│   └── App.tsx                  # Routes & layout
+├── public/
+│   └── resume.pdf               # Your resume (add this)
+├── .env                         # Your environment variables (create from .env.example)
+└── .env.example                 # Environment variable template
+```
 
-➢ **Basic flexbox:** flex-direction (row/column), justify-content, align-items
+## Features
 
-➢ **Text layout:** Word wrapping, line breaking, left/center/right/justify alignment
+- Dark/light mode with system preference detection
+- Interactive ASCII text with morphing effects
+- Draggable star decorations
+- Aurora gradient backgrounds
+- Animated stickers on scroll
+- Image carousel for project screenshots
+- Responsive design across all devices
+- Lazy-loaded routes and components
 
-➢ **Font metrics:** Configure character width, line height, letter spacing
+## Technologies
 
-➢ **Positioning:** Normal flow only (no absolute/fixed)
+- React 19, TypeScript, Vite
+- Tailwind CSS, Radix UI, Lucide Icons
+- GSAP, React Spring, OGL (WebGL)
+- React Router DOM
 
-➢ **Properties:** Width, height, margin, padding, display, flex properties
+## License
 
-➢ Testing: Comprehensive unit and integration tests
-
-
-
-
-
+MIT
