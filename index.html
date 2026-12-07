@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- CUSTOMIZE: page title and site name -->
+  <title>Skills | laylalilly.dev</title>
+  <meta name="description" content="The tools I use most: HTML, CSS, JavaScript, Java, Python, Redis, and MySQL." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Pixelify+Sans:wght@600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================
+       1. COLORS (edit here to restyle the page)
+       ========================================================== */
+    :root {
+      --bg:     #0b0f1c;
+      --bg2:    #101829;
+      --card:   #131c33;
+      --line:   #243152;
+      --pink:   #f2a7bd;
+      --leaf:   #8fd3a4;
+      --lilac:  #b9a2d8;
+      --text:   #f1ebf3;
+      --muted:  #a4adc6;
+      --grad:   linear-gradient(135deg, #f2a7bd, #b9a2d8 55%, #8fd3a4);
+      --shadow: 0 20px 40px -20px rgba(0, 0, 0, .7);
+    }
+    [data-theme="light"] {
+      --bg:     #fff6f4;
+      --bg2:    #fdeef1;
+      --card:   #ffffff;
+      --line:   #f0d3da;
+      --pink:   #c94c74;
+      --leaf:   #4f9d6b;
+      --lilac:  #8d6fc0;
+      --text:   #3a2a31;
+      --muted:  #7d6670;
+      --grad:   linear-gradient(135deg, #f9c6d6, #d9c6f0 55%, #bfe6d3);
+      --shadow: 0 20px 40px -22px rgba(170, 70, 100, .35);
+    }
+
+    /* ==========================================================
+       2. BASE
+       ========================================================== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: 'Inter', system-ui, sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(60rem 40rem at 90% -10%, color-mix(in oklab, var(--pink) 14%, transparent), transparent 70%),
+        radial-gradient(50rem 36rem at -10% 60%, color-mix(in oklab, var(--leaf) 10%, transparent), transparent 70%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    p, h1, h2, h3 { margin: 0; }
+    ul { margin: 0; padding: 0; list-style: none; }
+    .wrap { width: min(1000px, 92%); margin-inline: auto; }
+
+    /* ==========================================================
+       3. NAV
+       ========================================================== */
+    .nav {
+      position: sticky; top: 0; z-index: 50;
+      background: color-mix(in oklab, var(--bg) 85%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem; padding: .85rem 0;
+    }
+    .logo { font-family: 'Pixelify Sans', monospace; font-size: 1.5rem; font-weight: 700; }
+    .logo span { color: var(--pink); }
+    .links { display: flex; flex-wrap: wrap; gap: .3rem; }
+    .links a {
+      display: block; padding: .4rem .8rem; border-radius: 999px;
+      font-size: .9rem; font-weight: 500; color: var(--muted);
+      transition: color .2s ease, background-color .2s ease;
+    }
+    .links a:hover { color: var(--bg); background: var(--pink); }
+    .links a.is-active { color: var(--pink); }
+
+    /* ==========================================================
+       4. SECTION HEADER
+       ========================================================== */
+    .sk { padding: 3.5rem 0 2rem; }
+    .sk-head { text-align: center; }
+    .kicker {
+      display: inline-block; font-size: .75rem; font-weight: 600;
+      letter-spacing: .2em; text-transform: uppercase;
+      color: var(--leaf); margin-bottom: .6rem;
+    }
+    .sk-head h1 {
+      font-family: 'Pixelify Sans', monospace;
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      color: var(--pink);          /* solid color so it always shows */
+      line-height: 1.1;
+    }
+    .sk-head p { color: var(--muted); max-width: 520px; margin: .8rem auto 0; }
+
+    /* ==========================================================
+       5. 3D SPHERE
+       ========================================================== */
+    .scene {
+      position: relative;
+      height: 380px;
+      max-width: 620px;
+      margin: 1.5rem auto 0;
+      perspective: 1000px;
+    }
+    .sphere {
+      position: absolute;
+      left: 50%; top: 50%;
+      width: 0; height: 0;
+      transform-style: preserve-3d;
+      animation: spin 30s linear infinite;
+    }
+    .scene:hover .sphere,
+    body.zooming .sphere { animation-play-state: paused; }
+
+    @keyframes spin {
+      from { transform: rotateX(-12deg) rotateY(0deg); }
+      to   { transform: rotateX(-12deg) rotateY(360deg); }
+    }
+
+    /* Each tile is placed on the sphere by JavaScript */
+    .tile {
+      position: absolute;
+      left: 0; top: 0;
+      width: 70px; height: 70px;
+      margin: -35px 0 0 -35px;
+      padding: 0;
+      border: 0;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(150deg, #ffffff, #e8e3f0);
+      box-shadow: inset 0 -4px 0 rgba(0,0,0,.08), 0 10px 20px -8px rgba(0,0,0,.6);
+      cursor: pointer;
+      backface-visibility: hidden;
+      transition: box-shadow .3s ease;
+    }
+    .tile img { width: 56%; height: 56%; object-fit: contain; pointer-events: none; }
+    .tile .label {
+      font-family: 'Pixelify Sans', monospace;
+      font-size: .8rem; font-weight: 700;
+      color: #2b1a24; pointer-events: none;
+    }
+    .tile:hover, .tile:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px var(--pink), 0 14px 28px -8px rgba(0,0,0,.7);
+    }
+
+    /* Fades the top and bottom edges into the page */
+    .scene::after {
+      content: "";
+      position: absolute; inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse at center, transparent 45%, var(--bg) 80%);
+    }
+
+    .hint {
+      display: flex; justify-content: center; align-items: center;
+      gap: .6rem; margin-top: .4rem;
+      font-size: .85rem; color: var(--muted);
+    }
+    .hint span { width: 18px; height: 2px; border-radius: 2px; background: var(--grad); }
+
+    /* ==========================================================
+       6. TOOL CARDS
+       ========================================================== */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: .9rem;
+      margin-top: 2.5rem;
+    }
+    .card {
+      display: flex; align-items: center; gap: .8rem;
+      width: 100%; padding: .85rem 1rem;
+      border: 1px solid var(--line); border-radius: 16px;
+      background: var(--card); color: var(--text);
+      font: inherit; text-align: left; cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform .3s ease, border-color .3s ease;
+    }
+    .card:hover, .card:focus-visible {
+      transform: translateY(-3px);
+      border-color: var(--pink);
+      outline: none;
+    }
+    .card .icon {
+      flex: none;
+      width: 44px; height: 44px;
+      display: grid; place-items: center;
+      border-radius: 12px; background: #fff;
+    }
+    .card .icon img { width: 70%; height: 70%; object-fit: contain; }
+    .card .icon .label { font-family: 'Pixelify Sans', monospace; font-size: .7rem; font-weight: 700; color: #2b1a24; }
+    .card strong { display: block; font-family: 'Pixelify Sans', monospace; font-size: 1.05rem; font-weight: 600; }
+    .card small { display: block; font-size: .78rem; color: var(--muted); }
+
+    /* ==========================================================
+       7. ZOOM OVERLAY
+       ========================================================== */
+    .zoom {
+      position: fixed; inset: 0; z-index: 100;
+      display: grid; place-items: center;
+      padding: 1rem;
+      background: rgba(7, 9, 18, .75);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      opacity: 0; pointer-events: none;
+      transition: opacity .3s ease;
+      cursor: zoom-out;
+    }
+    .zoom.open { opacity: 1; pointer-events: auto; }
+    .zoom-card {
+      width: min(320px, 84vw);
+      padding: 1.8rem 1.5rem;
+      display: flex; flex-direction: column; align-items: center; gap: .8rem;
+      text-align: center;
+      border-radius: 26px;
+      background: linear-gradient(160deg, #ffffff, #eeeaf5);
+      color: #2b1a24;
+      box-shadow: 0 40px 80px -20px rgba(0,0,0,.75);
+      transform: scale(.6) rotate(-4deg);
+      opacity: 0;
+      transition: transform .5s cubic-bezier(.2,.8,.2,1), opacity .35s ease;
+    }
+    .zoom.open .zoom-card { transform: scale(1) rotate(0); opacity: 1; }
+    .zoom-card .big {
+      width: 130px; height: 130px;
+      display: grid; place-items: center;
+      border-radius: 28px; background: #fff;
+      box-shadow: inset 0 -5px 0 rgba(0,0,0,.06), 0 14px 28px -12px rgba(0,0,0,.4);
+      animation: float 3.2s ease-in-out infinite;
+    }
+    .zoom-card .big img { width: 70%; height: 70%; object-fit: contain; }
+    .zoom-card .big .label { font-family: 'Pixelify Sans', monospace; font-size: 1.6rem; font-weight: 700; color: #2b1a24; }
+    .zoom-card h2 { font-family: 'Pixelify Sans', monospace; font-size: 2rem; }
+    .zoom-card p { font-size: .95rem; color: #5b4150; max-width: 260px; }
+    .zoom-tag {
+      padding: .25rem .8rem; border-radius: 999px;
+      background: var(--grad); font-size: .72rem; font-weight: 600; color: #2b1a24;
+    }
+    .zoom-hint { font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: #8a6b7a; }
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0); }
+      50%      { transform: translateY(-8px) rotate(4deg); }
+    }
+
+    /* ==========================================================
+       8. FOOTER
+       ========================================================== */
+    footer {
+      margin-top: auto;
+      padding: 1.5rem 0;
+      border-top: 1px solid var(--line);
+      background: var(--bg2);
+      font-size: .85rem; color: var(--muted);
+    }
+    .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+    footer a { color: var(--pink); }
+
+    /* ==========================================================
+       9. RESPONSIVE + ACCESSIBILITY
+       ========================================================== */
+    @media (max-width: 600px) {
+      .scene { height: 300px; transform: scale(.85); }
+      .tile { width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sphere { animation: none; transform: rotateX(-12deg) rotateY(20deg); }
+      .zoom-card .big { animation: none; }
+      .card:hover { transform: none; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ========================= NAV ========================= -->
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <!-- CUSTOMIZE: your site name -->
+      <a href="index.html" class="logo">laylalilly<span>.</span>dev</a>
+      <ul class="links">
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#projects">Projects</a></li>
+        <li><a href="index.html#experience">Experience</a></li>
+        <li><a href="#skills" class="is-active">Skills</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="sk" id="skills" aria-labelledby="skTitle">
+      <div class="wrap">
+
+        <header class="sk-head">
+          <span class="kicker">my toolkit</span>
+          <h1 id="skTitle">Skills</h1>
+          <p>The seven tools I reach for most. Hover the sphere to pause it, then click any icon to zoom in.</p>
+        </header>
+
+        <!-- The sphere is built by the script at the bottom of the page -->
+        <div class="scene" id="scene">
+          <div class="sphere" id="sphere"></div>
+        </div>
+
+        <p class="hint"><span></span> Click an icon to zoom in <span></span></p>
+
+        <!-- Tool cards, also built by the script -->
+        <div class="grid" id="grid"></div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Zoom overlay: filled by the script when an icon is clicked -->
+  <div class="zoom" id="zoom" aria-hidden="true">
+    <div class="zoom-card" id="zoomCard" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <footer>
+    <div class="wrap foot">
+      <!-- CUSTOMIZE: your name -->
+      <span>© <span id="year"></span> Lilly. Made with 🍓 and coffee.</span>
+      <a href="#skills">back to top ↑</a>
+    </div>
+  </footer>
+        <script src="script.js"></script>
+
+</body>
+</html>
